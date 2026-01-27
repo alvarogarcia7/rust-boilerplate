@@ -1,0 +1,44 @@
+default_stages: [pre-commit]
+
+repos:
+  - repo: local
+    hooks:
+      # Pre-commit stage: Format check
+      - id: format
+        name: Cargo format check
+        entry: make format
+        language: system
+        files: '\.rs$'
+        stages: [pre-commit]
+        pass_filenames: false
+        description: Check Rust code formatting with cargo fmt
+
+      # Pre-push stage: Linting
+      - id: clippy
+        name: Cargo clippy
+        entry: make clippy
+        language: system
+        files: '\.rs$'
+        stages: [pre-commit, pre-push]
+        pass_filenames: false
+        description: Run clippy linter to catch common mistakes and improve code quality
+
+      # Pre-push stage: Tests
+      - id: test
+        name: Cargo test
+        entry: make test
+        language: system
+        files: '\.rs$'
+        stages: [pre-commit, pre-push]
+        pass_filenames: false
+        description: Run unit and integration tests
+
+      # Pre-push stage: Documentation
+      - id: cargo-doc
+        name: Cargo doc
+        entry: make doc
+        language: system
+        files: '\.rs$'
+        stages: [pre-push]
+        pass_filenames: false
+        description: Generate documentation and check for doc errors
